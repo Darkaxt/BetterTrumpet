@@ -27,7 +27,7 @@ namespace EarTrumpet.UI.ViewModels
             _settings = settings;
             Title = Properties.Resources.WelcomeDialogHeaderText;
             LearnMore = new RelayCommand(() => ProcessHelper.StartNoThrow("https://github.com/xammen/BetterTrumpet"));
-            OpenPrivacy = new RelayCommand(() => ProcessHelper.StartNoThrow("https://github.com/xammen/BetterTrumpet/blob/master/PRIVACY.md"));
+            OpenPrivacy = new RelayCommand(() => ProcessHelper.StartNoThrow("https://github.com/Darkaxt/BetterTrumpet/blob/codex/muted-tray-icon/PRIVACY.md"));
         }
 
         public void OnClosing(object sender, System.ComponentModel.CancelEventArgs e)

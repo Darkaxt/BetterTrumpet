@@ -45,7 +45,7 @@ startup, so the change applies from the next launch.
 ## 2. Update checks
 
 When **Check for updates automatically** is on, BetterTrumpet sends an HTTPS `GET` request
-to `https://api.github.com/repos/xammen/BetterTrumpet/releases/latest` 10 seconds after
+to `https://api.github.com/repos/Darkaxt/BetterTrumpet/releases/latest` 10 seconds after
 startup, then every 6 hours. The request carries no ID and no settings, only the
 `User-Agent: BetterTrumpet-UpdateChecker` header. The same request runs when you click
 **Check for updates**.
@@ -92,7 +92,7 @@ account. It does not read or send your audio, the names of your apps or your dev
 
 ## Questions
 
-Open an issue at https://github.com/xammen/BetterTrumpet/issues.
+Open an issue at https://github.com/Darkaxt/BetterTrumpet/issues.
 
 BetterTrumpet is provided "as is", without warranty of any kind, express or implied, including
 but not limited to the warranties of merchantability, fitness for a particular purpose and

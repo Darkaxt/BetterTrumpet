@@ -114,18 +114,21 @@ namespace EarTrumpet.DataModel
 
         private void OnPlaybackInfoChanged(GlobalSystemMediaTransportControlsSession sender, PlaybackInfoChangedEventArgs args)
         {
+            if (_isStopped) return;
             Interlocked.Exchange(ref _playback, ReadPlayback());
             PlaybackChanged?.Invoke(this);
         }
 
         private void OnTimelinePropertiesChanged(GlobalSystemMediaTransportControlsSession sender, TimelinePropertiesChangedEventArgs args)
         {
+            if (_isStopped) return;
             Interlocked.Exchange(ref _timeline, ReadTimeline());
             TimelineChanged?.Invoke(this);
         }
 
         private void OnMediaPropertiesChanged(GlobalSystemMediaTransportControlsSession sender, MediaPropertiesChangedEventArgs args)
         {
+            if (_isStopped) return;
             TrackChanged?.Invoke(this);
         }
 

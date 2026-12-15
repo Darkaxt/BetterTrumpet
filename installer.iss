@@ -103,8 +103,11 @@ Source: "Build\Release\SettingsWeb\*"; DestDir: "{app}\SettingsWeb"; Flags: igno
 Source: "Build\Release\runtimes\*"; DestDir: "{app}\runtimes"; Flags: ignoreversion recursesubdirs
 
 [InstallDelete]
-; Left by 3.5.2 and earlier: the removed What's new page.
-Type: filesandordirs; Name: "{app}\AnnouncementsWeb"
+; Remove only the obsolete payload shipped by 3.5.2 and earlier.
+Type: files; Name: "{app}\AnnouncementsWeb\index.html"
+Type: files; Name: "{app}\AnnouncementsWeb\icon.png"
+Type: dirifempty; Name: "{app}\AnnouncementsWeb"
+Type: files; Name: "{app}\Sentry.dll"
 
 [Icons]
 Name: "{group}\BetterTrumpet"; Filename: "{app}\BetterTrumpet.exe"
@@ -129,7 +132,7 @@ Filename: "taskkill"; Parameters: "/F /IM BetterTrumpet.exe"; Flags: runhidden; 
 const
   SettingsKey = 'Software\EarTrumpet';
   UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\BetterTrumpet_is1';
-  PrivacyPolicyUrl = 'https://github.com/xammen/BetterTrumpet/blob/master/PRIVACY.md';
+  PrivacyPolicyUrl = 'https://github.com/Darkaxt/BetterTrumpet/blob/codex/muted-tray-icon/PRIVACY.md';
   // Same list as AppSettings.IsTelemetryEnabledByDefault: the ping starts off in these regions.
   PingOffRegions = ',AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,GB,GF,GP,MQ,ME,YT,RE,MF,GI,AX,PM,GL,BL,SX,AW,CW,WF,PF,NC,TF,AI,BM,IO,VG,KY,FK,MS,PN,SH,GS,TC,AD,LI,MC,SM,VA,JE,GG,';
   GEOCLASS_NATION = 16;
