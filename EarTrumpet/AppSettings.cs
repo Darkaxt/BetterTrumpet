@@ -373,20 +373,6 @@ namespace EarTrumpet
             HotkeyManager.Current.Register(hotkey);
         }
 
-        // Poll/survey votes from the announcements feed, keyed per announcement.
-        // The value is a JSON map of questionId -> optionKey.
-        public string GetPollVote(string announcementId)
-        {
-            if (string.IsNullOrEmpty(announcementId)) return "";
-            return _settings.Get("PollVote:" + announcementId, "");
-        }
-
-        public void SetPollVote(string announcementId, string answersJson)
-        {
-            if (string.IsNullOrEmpty(announcementId)) return;
-            _settings.Set("PollVote:" + announcementId, answersJson ?? "");
-        }
-
         public bool UseLegacyIcon
         {
             get
@@ -1366,10 +1352,6 @@ namespace EarTrumpet
             set => _settings.Set("hasShownFirstRun", value);
         }
 
-        public event Action TelemetryConsentChanged;
-
-        public bool HasStoredTelemetryConsent => _settings.HasKey("IsTelemetryEnabled");
-
         public bool IsTelemetryEnabled
         {
             get
@@ -1379,49 +1361,6 @@ namespace EarTrumpet
             set
             {
                 _settings.Set("IsTelemetryEnabled", value);
-                TelemetryConsentChanged?.Invoke();
-            }
-        }
-
-        public string TelemetryAnonymousId
-        {
-            get => _settings.Get("TelemetryAnonymousId", string.Empty);
-            set => _settings.Set("TelemetryAnonymousId", value);
-        }
-
-        // Dedicated per-install id for votes (independent from telemetry:
-        // voting is an explicit act, not a diagnostic). Created on first vote.
-        public string VoteAnonymousId
-        {
-            get
-            {
-                var id = _settings.Get("VoteAnonymousId", string.Empty);
-                if (string.IsNullOrWhiteSpace(id))
-                {
-                    id = Guid.NewGuid().ToString("N");
-                    _settings.Set("VoteAnonymousId", id);
-                }
-                return id;
-            }
-            set => _settings.Set("VoteAnonymousId", value);
-        }
-
-        // What's-new announcements feed (privacy setting: some users don't want
-        // pushed news/polls fetched in the background).
-        public event Action AnnouncementsEnabledChanged;
-
-        public bool AnnouncementsEnabled
-        {
-            get => _settings.Get("AnnouncementsEnabled", true);
-            set
-            {
-                var current = _settings.Get("AnnouncementsEnabled", true);
-                if (current == value)
-                {
-                    return;
-                }
-                _settings.Set("AnnouncementsEnabled", value);
-                AnnouncementsEnabledChanged?.Invoke();
             }
         }
 
@@ -1448,6 +1387,13 @@ namespace EarTrumpet
         {
             get => _settings.Get("VolumeAnimationSpeed", 0.08);
             set => _settings.Set("VolumeAnimationSpeed", value);
+        }
+
+        /// <summary>Culture name of the interface language; empty follows Windows. Read at startup.</summary>
+        public string UiLanguage
+        {
+            get => _settings.Get("UiLanguage", string.Empty);
+            set => _settings.Set("UiLanguage", value ?? string.Empty);
         }
 
         // Enable/disable volume tick sound effect
@@ -1656,13 +1602,6 @@ namespace EarTrumpet
         {
             get => _settings.Get("LastSeenVersion", "");
             set => _settings.Set("LastSeenVersion", value);
-        }
-
-        // Last seen announcement id (for the pushed what's-new feed)
-        public string LastSeenAnnouncementId
-        {
-            get => _settings.Get("LastSeenAnnouncementId", "");
-            set => _settings.Set("LastSeenAnnouncementId", value);
         }
 
         // Extended theme colors (Window Background, Text, Accent Glow)
@@ -2229,6 +2168,13 @@ namespace EarTrumpet
 
         private bool IsTelemetryEnabledByDefault()
         {
+            // A portable zip has no installer page to show the privacy policy, so it never pings unasked.
+            if (StorageFactory.IsPortableMode)
+            {
+                return false;
+            }
+
+            // installer.iss PingOffRegions mirrors this region list for the setup privacy page.
             // Discussion on what to include:
             // https://gist.github.com/henrik/1688572
             var europeanUnionRegions = new string[]

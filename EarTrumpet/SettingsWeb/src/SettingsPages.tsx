@@ -17,6 +17,7 @@ import {
   FolderIcon,
   FolderPlusIcon,
   GithubIcon,
+  GlobeIcon,
   InfoIcon,
   KeyboardIcon,
   ListChecksIcon,
@@ -346,12 +347,15 @@ function HotkeyControl({ payload, id, value, capture }: { payload: SettingsPaylo
 
 // ── Pages ─────────────────────────────────────────────────────────────────────
 
-function GeneralPage({ payload, styles, action }: PageProps) {
+function GeneralPage({ payload, styles, setSetting, action }: PageProps) {
   const reduce = useReducedMotion();
   const hiddenApps = payload.collections.hiddenApps;
   const hiddenDevices = payload.collections.hiddenDevices;
+  // Option 0 follows Windows; the others are the shipped languages, in host order.
+  const languages = [{ code: "", name: t(payload, "languageSystem", "Same as Windows") }, ...payload.collections.languages];
   return <>
     <Section icon={<MonitorIcon size={18} />} title={t(payload, "startupTitle", "Startup")} anchor="startup" styles={styles}><ToggleRow payload={payload} styles={styles} settingKey="runAtStartup" label={t(payload, "runAtStartup", "Run at Windows startup")} /></Section>
+    <Section icon={<GlobeIcon size={18} />} title={t(payload, "languageTitle", "Language")} anchor="language" styles={styles}><SelectRow styles={styles} label={t(payload, "languageTitle", "Language")} description={t(payload, "languageDescription", "Takes effect the next time BetterTrumpet starts.")} value={Math.max(0, languages.findIndex(language => language.code === payload.values.uiLanguage))} options={languages.map((language, value) => ({ value, label: language.name }))} onChange={value => setSetting("uiLanguage", languages[value].code)} /></Section>
     <Section icon={<SettingsIcon size={18} />} title={t(payload, "trayTitle", "Notification icon")} description={t(payload, "trayDescription", "Tray icon appearance and behavior")} anchor="tray" styles={styles}><ToggleRow payload={payload} styles={styles} settingKey="useLegacyIcon" label={t(payload, "useLegacyIcon", "Use original icon")} /><ToggleRow payload={payload} styles={styles} settingKey="trayIconShowsDeviceType" label={t(payload, "trayDeviceType", "Show the output device type")} description={payload.values.useLegacyIcon ? t(payload, "requiresModernIcon", "Turn off the original icon to show the device type.") : t(payload, "trayDeviceTypeDescription", "Headphones or monitor icon based on the default output.")} disabled={Boolean(payload.values.useLegacyIcon)} /><ToggleRow payload={payload} styles={styles} settingKey="showAppTooltips" label={t(payload, "showAppTooltips", "Show icon tooltips")} description={t(payload, "showAppTooltipsDescription", "Show details while hovering app icons.")} /></Section>
     <Section icon={<MinusIcon size={18} />} anchor="hiddenApps" title={t(payload, "hiddenApps", "Hidden apps")} description={t(payload, "hiddenAppsDescription", "Restore apps hidden from the mixer.")} styles={styles}>
       <div className={styles.list}>
@@ -1174,11 +1178,10 @@ function UpdatesPage({ payload, styles, setSetting, action }: PageProps) {
 
 function PrivacyPage({ payload, styles, action }: PageProps) {
   return <>
-    <Section icon={<ShieldCheckIcon size={18} />} title={t(payload, "privacySection", "Data sharing")} description={t(payload, "privacySectionDescription", "Choose what BetterTrumpet may send or receive.")} anchor="telemetry" styles={styles}>
-      <ToggleRow payload={payload} styles={styles} settingKey="isTelemetryEnabled" label={t(payload, "privacy", "Send diagnostic data to help improve BetterTrumpet")} description={t(payload, "privacyDescription", "Send anonymous reports: ID, app version, OS, timestamp. No personal data.")} />
-      <ToggleRow payload={payload} styles={styles} settingKey="announcementsEnabled" label={t(payload, "whatsNewFeed", "What's-new announcements")} description={t(payload, "whatsNewFeedDesc", "Receive news, polls and surveys pushed into the What's new window.")} />
+    <Section icon={<ShieldCheckIcon size={18} />} title={t(payload, "privacySection", "Data sharing")} description={t(payload, "privacySectionDescription", "What BetterTrumpet may send.")} anchor="telemetry" styles={styles}>
+      <ToggleRow payload={payload} styles={styles} settingKey="isTelemetryEnabled" label={t(payload, "privacy", "Send an anonymous usage ping")} description={t(payload, "privacyDescription", "Once per launch, sends a random install ID, the app version, the Windows version and the time to bettertrumpet.com. Nothing else is sent.")} />
       <div className={mergeClasses(styles.actionRow, "bt-row-separated")}>
-        <Button appearance="subtle" icon={<ExternalLinkIcon size={16} />} iconPosition="after" onClick={() => action("openUrl", { url: "https://bettertrumpet.com/privacy/telemetry" })}>{t(payload, "privacyPolicy", "View privacy policy")}</Button>
+        <Button appearance="subtle" icon={<ExternalLinkIcon size={16} />} iconPosition="after" onClick={() => action("openUrl", { url: "https://github.com/xammen/BetterTrumpet/blob/master/PRIVACY.md" })}>{t(payload, "privacyPolicy", "View privacy policy")}</Button>
       </div>
     </Section>
     <Section icon={<FileTextIcon size={18} />} title={t(payload, "settingsData", "Settings data")} description={t(payload, "settingsDataDescription", "Back up or restore your configuration.")} anchor="data" styles={styles}><div className={styles.actionRow}><Button appearance="secondary" icon={<DownloadIcon size={17} />} onClick={() => action("settingsExport")}>{t(payload, "exportSettings", "Export settings")}</Button><Button appearance="secondary" icon={<UploadIcon size={17} />} onClick={() => action("settingsImport")}>{t(payload, "importSettings", "Import settings")}</Button></div></Section>

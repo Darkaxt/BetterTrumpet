@@ -57,6 +57,7 @@ internal static class Program
                 Set("_sessionManager", _manager);
                 Set("_dispatcher", dispatcher);
                 Set("_thumbnailLock", new object());
+                Set("_sessions", Array.CreateInstance(TrackedSessionType, 0));
                 Trace.Listeners.Add(Counter);
                 Refresh();
                 _manager.SessionsChanged += SessionsChanged;
@@ -190,29 +191,30 @@ internal static class Program
         typeof(MediaSessionService).GetField("_dispatcher", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(service, dispatcher);
         typeof(MediaSessionService).GetField("_thumbnailLock", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(service, new object());
         var pinned = typeof(MediaSessionService).GetField("_pinnedSession", BindingFlags.Instance | BindingFlags.NonPublic);
+        var tracked = WrapSession(session);
         // The service does not subscribe to native callbacks in this fixture:
         // invoke its real handlers with our real native session identity only.
-        pinned.SetValue(service, session);
+        pinned.SetValue(service, tracked);
         int tracks = 0, timelines = 0;
         service.MediaTrackChanged += () => tracks++;
         service.TimelineChanged += () => timelines++;
-        var track = typeof(MediaSessionService).GetMethod("OnMediaPropertiesChanged", BindingFlags.Instance | BindingFlags.NonPublic);
-        var timeline = typeof(MediaSessionService).GetMethod("OnTimelinePropertiesChanged", BindingFlags.Instance | BindingFlags.NonPublic);
+        var track = typeof(MediaSessionService).GetMethod("OnTrackChanged", BindingFlags.Instance | BindingFlags.NonPublic);
+        var timeline = typeof(MediaSessionService).GetMethod("OnTimelineChanged", BindingFlags.Instance | BindingFlags.NonPublic);
         for (int i = 0; i < 3; i++)
         {
-            track.Invoke(service, new object[] { session, null });
-            timeline.Invoke(service, new object[] { session, null });
+            track.Invoke(service, new[] { tracked });
+            timeline.Invoke(service, new[] { tracked });
         }
         Drain(dispatcher);
         if (tracks != 3 || timelines != 3) throw new Exception($"Pinned notifications were delayed or dropped: tracks={tracks}, timelines={timelines}");
         tracks = timelines = 0;
-        track.Invoke(service, new object[] { session, null });
-        timeline.Invoke(service, new object[] { session, null });
-        pinned.SetValue(service, null);
+        track.Invoke(service, new[] { tracked });
+        timeline.Invoke(service, new[] { tracked });
+        pinned.SetValue(service, WrapSession(session));
         Drain(dispatcher);
         if (tracks != 0 || timelines != 0) throw new Exception("Queued notifications survived a pinned-session change.");
         Console.WriteLine("PASS compiled pinned track/timeline handlers publish directly and reject stale queued sessions using an owned native session");
-        pinned.SetValue(service, session);
+        pinned.SetValue(service, tracked);
         const string expected = "BetterTrumpet completed metadata regression";
         var metadataReady = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         async void CheckMetadata(GlobalSystemMediaTransportControlsSession sender, MediaPropertiesChangedEventArgs args)
@@ -259,20 +261,27 @@ internal static class Program
         Dispatcher.PushFrame(frame);
     }
 
+    private static Type TrackedSessionType => typeof(MediaSessionService).Assembly.GetType("EarTrumpet.DataModel.TrackedMediaSession");
+
+    private static object WrapSession(GlobalSystemMediaTransportControlsSession session) =>
+        Activator.CreateInstance(TrackedSessionType, session, Array.CreateInstance(TrackedSessionType, 0));
+
     private static void Set(string name, object value) => typeof(MediaSessionService).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_service, value);
     private static void SessionsChanged(GlobalSystemMediaTransportControlsSessionManager sender, SessionsChangedEventArgs args) => _dispatcher.BeginInvoke(new Action(Refresh));
     private static void Refresh()
     {
         if (_observe) Observe();
         bool providerPresent = HasControlledSession();
-        foreach (var session in _manager.GetSessions())
-            if (session.SourceAppUserModelId == ProviderId) Set("_pinnedSession", session);
-        var subscribe = typeof(MediaSessionService).GetMethod("SubscribeToAllSessions", BindingFlags.Instance | BindingFlags.NonPublic);
+        var subscribe = typeof(MediaSessionService).GetMethod("RefreshSessions", BindingFlags.Instance | BindingFlags.NonPublic);
         for (var index = 0; index < _repeats; index++)
         {
             subscribe.Invoke(_service, null);
             if (_collect) { GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect(); }
         }
+        var sessions = (Array)typeof(MediaSessionService).GetField("_sessions", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_service);
+        foreach (var tracked in sessions)
+            if ((string)TrackedSessionType.GetProperty("AppId").GetValue(tracked) == ProviderId)
+                Set("_pinnedSession", tracked);
         if (!_published && _provider != null && providerPresent)
         {
             _published = true;

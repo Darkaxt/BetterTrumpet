@@ -70,7 +70,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
-    <PackageReference Include="Sentry" Version="4.12.1" />
     <PackageReference Include="XamlAnimatedGif" Version="2.1.0" />
     <PackageReference Include="System.Management" Version="8.0.0" />
     <PackageReference Include="System.ComponentModel.Composition" Version="8.0.0" />
@@ -179,26 +178,6 @@
     </PropertyGroup>
     <Copy SourceFiles="@(SettingsWebAsset)"
           DestinationFiles="@(SettingsWebAsset->'$(_BtWebOutDir)SettingsWeb\%(RecursiveDir)%(Filename)%(Extension)')"
-          SkipUnchangedFiles="true" />
-  </Target>
-
-  <!-- The announcements page is a static HTML file copied beside the app.
-       WebView2 loads it locally; the C# side fetches the remote JSON feed. -->
-  <Target Name="CopyAnnouncementsWebAssets"
-          AfterTargets="Build"
-          Condition="'$(DesignTimeBuild)' != 'true' and $([System.String]::Copy('$(MSBuildProjectName)').EndsWith('_wpftmp')) != 'true'">
-    <ItemGroup>
-      <AnnouncementsWebAsset Include="$(ProjectDir)AnnouncementsWeb\**\*" />
-      <AnnouncementsWebAsset Include="$(ProjectDir)Assets\icon.png" />
-    </ItemGroup>
-    <!-- OutputPath passed on the command line may lack a trailing slash
-         (e.g. -p:OutputPath=..\Build\Release), which used to drop the bundle
-         into Build\ReleaseSettingsWeb and ship packages without it. -->
-    <PropertyGroup>
-      <_BtWebOutDir>$([MSBuild]::EnsureTrailingSlash('$(OutputPath)'))</_BtWebOutDir>
-    </PropertyGroup>
-    <Copy SourceFiles="@(AnnouncementsWebAsset)"
-          DestinationFiles="@(AnnouncementsWebAsset->'$(_BtWebOutDir)AnnouncementsWeb\%(RecursiveDir)%(Filename)%(Extension)')"
           SkipUnchangedFiles="true" />
   </Target>
 

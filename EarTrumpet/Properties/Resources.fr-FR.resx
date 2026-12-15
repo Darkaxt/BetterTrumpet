@@ -141,9 +141,6 @@
   <data name="TrayShowOnboarding" xml:space="preserve">
     <value>Relancer l'accueil</value>
   </data>
-  <data name="TrayWhatsNew" xml:space="preserve">
-    <value>Voir les nouveautés</value>
-  </data>
   <data name="TrayStarProject" xml:space="preserve">
     <value>Soutenir sur GitHub</value>
   </data>
@@ -486,13 +483,7 @@ Voulez-vous ouvrir [https://eartrumpet.app/jmp/fixfonts] maintenant?</value>
     <value>Politique de confidentialité</value>
   </data>
   <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Envoyer les données de diagnostic pour améliorer BetterTrumpet</value>
-  </data>
-  <data name="PrivacyAnnouncementsText" xml:space="preserve">
-    <value>Annonces « Nouveautés »</value>
-  </data>
-  <data name="PrivacyAnnouncementsDesc" xml:space="preserve">
-    <value>Recevoir les actualités, sondages et questionnaires publiés dans la fenêtre « Nouveautés ».</value>
+    <value>Envoyer un ping d'utilisation anonyme</value>
   </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>et</value>
@@ -1360,12 +1351,6 @@ Voulez-vous ouvrir [https://eartrumpet.app/jmp/fixfonts] maintenant?</value>
   <data name="SettingsAboutSubtitle" xml:space="preserve">
     <value>Informations, télémétrie et diagnostics.</value>
   </data>
-  <data name="SettingsSendDiagnostics" xml:space="preserve">
-    <value>Envoyer les données de diagnostic pour améliorer BetterTrumpet</value>
-  </data>
-  <data name="SettingsSendDiagnosticsDesc" xml:space="preserve">
-    <value>Rapports de crash anonymes et statistiques d'utilisation. Aucune donnée personnelle collectée.</value>
-  </data>
   <data name="DiagnosticsExportSuccessTitle" xml:space="preserve">
     <value>Rapport de diagnostic prêt</value>
   </data>
@@ -1475,7 +1460,7 @@ Détails : {0}</value>
     <value>Mettre à jour</value>
   </data>
   <data name="SettingsTelemetryDesc" xml:space="preserve">
-    <value>Envoyer des rapports de crash anonymes et des statistiques d'utilisation pour améliorer BetterTrumpet. Aucune donnée personnelle n'est collectée.</value>
+    <value>À chaque lancement, envoie un identifiant d'installation aléatoire, la version de l'app, la version de Windows et l'heure à bettertrumpet.com. Rien d'autre n'est envoyé.</value>
   </data>
   <data name="SettingsTelemetryEnabled" xml:space="preserve">
     <value>Activé</value>
@@ -1606,28 +1591,19 @@ Détails : {0}</value>
     <value>Confidentialité</value>
   </data>
   <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
-    <value>Les rapports de crash sont techniques, et ils nous permettent de corriger les vrais bugs plus vite.</value>
-  </data>
-  <data name="OnboardingCrashReports" xml:space="preserve">
-    <value>Rapports de crash</value>
-  </data>
-  <data name="OnboardingCrashReportsDesc" xml:space="preserve">
-    <value>Recommandé pour diagnostiquer crashs, bugs et fuites mémoire</value>
-  </data>
-  <data name="OnboardingCrashReportsInfo" xml:space="preserve">
-    <value>Cela nous aide à corriger les bugs sans jamais collecter de données privées.</value>
+    <value>Choisissez si BetterTrumpet envoie un ping anonyme à chaque lancement.</value>
   </data>
   <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
-    <value>Aidez-nous à repérer crashs et fuites mémoire</value>
+    <value>Aidez-nous à compter les installations actives</value>
   </data>
   <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
-    <value>Ces rapports contiennent des diagnostics techniques comme les stack traces, la version Windows et l'état de l'app. Nous ne revendons aucune donnée.</value>
+    <value>Chaque lancement envoie un identifiant d'installation aléatoire, la version de l'app et la version de Windows. Aucune donnée de plantage, aucune donnée personnelle.</value>
   </data>
   <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
-    <value>Désactiver les rapports de crash ?</value>
+    <value>Désactiver le ping d'utilisation ?</value>
   </data>
   <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
-    <value>Les garder actifs nous aide à corriger les crashs, bugs et fuites mémoire dans les versions publiques. Les rapports servent uniquement à améliorer BetterTrumpet.</value>
+    <value>Le ping nous dit seulement combien de personnes utilisent chaque version. Vous pourrez le réactiver dans Paramètres &gt; Confidentialité.</value>
   </data>
   <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
     <value>Garder activé</value>
@@ -1716,9 +1692,6 @@ Détails : {0}</value>
   <data name="OnboardingDone" xml:space="preserve">
     <value>C'est fait !</value>
   </data>
-  <data name="OnboardingTelemetryReassurance" xml:space="preserve">
-    <value>On comprend. Nous ne vendons aucune donnée — les rapports de crash contiennent uniquement des infos techniques (stack traces, version OS) pour corriger les bugs et optimiser les performances.</value>
-  </data>
   <data name="UpdateTextInstalling" xml:space="preserve">
     <value>Installation de la mise à jour...</value>
   </data>
@@ -1751,78 +1724,6 @@ Détails : {0}</value>
   </data>
   <data name="ChangelogContinue" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="TrayWhatsNewWithBadge" xml:space="preserve">
-    <value>Nouveautés ({0})</value>
-  </data>
-  <data name="AnnouncementsTitle" xml:space="preserve">
-    <value>Nouveautés</value>
-  </data>
-  <data name="AnnouncementsLive" xml:space="preserve">
-    <value>En direct</value>
-  </data>
-  <data name="AnnouncementsPageDescription" xml:space="preserve">
-    <value>Actualités, sondages et questionnaires de l'équipe BetterTrumpet.</value>
-  </data>
-  <data name="AnnouncementsLoading" xml:space="preserve">
-    <value>Chargement...</value>
-  </data>
-  <data name="AnnouncementsLoadErrorTitle" xml:space="preserve">
-    <value>Impossible de charger les nouveautés</value>
-  </data>
-  <data name="AnnouncementsLoadErrorDescription" xml:space="preserve">
-    <value>Une erreur est survenue lors du chargement des nouveautés. Veuillez réessayer.</value>
-  </data>
-  <data name="AnnouncementsRetryButton" xml:space="preserve">
-    <value>Réessayer</value>
-  </data>
-  <data name="AnnouncementsCloseButton" xml:space="preserve">
-    <value>Fermer</value>
-  </data>
-  <data name="AnnouncementsVoteButton" xml:space="preserve">
-    <value>Voter</value>
-  </data>
-  <data name="AnnouncementsChangeVote" xml:space="preserve">
-    <value>Modifier</value>
-  </data>
-  <data name="AnnouncementsLearnMore" xml:space="preserve">
-    <value>En savoir plus</value>
-  </data>
-  <data name="AnnouncementsVotesFormat" xml:space="preserve">
-    <value>{0} votes</value>
-  </data>
-  <data name="AnnouncementsYouVoted" xml:space="preserve">
-    <value>Votre choix</value>
-  </data>
-  <data name="AnnouncementsThanks" xml:space="preserve">
-    <value>Merci pour votre vote !</value>
-  </data>
-  <data name="AnnouncementsEmptyTitle" xml:space="preserve">
-    <value>Rien de neuf pour le moment</value>
-  </data>
-  <data name="AnnouncementsEmptyBody" xml:space="preserve">
-    <value>Les actualités, sondages et nouveautés apparaîtront ici.</value>
-  </data>
-  <data name="AnnouncementsTypeNews" xml:space="preserve">
-    <value>Actu</value>
-  </data>
-  <data name="AnnouncementsTypePoll" xml:space="preserve">
-    <value>Sondage</value>
-  </data>
-  <data name="AnnouncementsTypeSurvey" xml:space="preserve">
-    <value>Questionnaire</value>
-  </data>
-  <data name="AnnouncementsTypeAb" xml:space="preserve">
-    <value>A/B</value>
-  </data>
-  <data name="AnnouncementsTypeText" xml:space="preserve">
-    <value>Avis</value>
-  </data>
-  <data name="AnnouncementsSubmitButton" xml:space="preserve">
-    <value>Envoyer</value>
-  </data>
-  <data name="AnnouncementsTextPlaceholder" xml:space="preserve">
-    <value>Écrivez votre réponse...</value>
   </data>
   <data name="PresetCategoryAll" xml:space="preserve">
     <value>Toutes</value>
@@ -2161,13 +2062,13 @@ Détails : {0}</value>
     <value>Affichage</value>
   </data>
   <data name="WebSettingsPrivacySection" xml:space="preserve">
-    <value>Télémétrie et annonces</value>
+    <value>Ping d'utilisation anonyme</value>
   </data>
   <data name="WebSettingsPrivacySectionDesc" xml:space="preserve">
-    <value>Ce que BetterTrumpet peut envoyer, et ce qu'il peut vous afficher.</value>
+    <value>Ce que BetterTrumpet peut envoyer.</value>
   </data>
   <data name="WebSettingsPrivacyPageSubtitle" xml:space="preserve">
-    <value>Télémétrie, annonces et sauvegarde des paramètres.</value>
+    <value>Ping d'utilisation anonyme et sauvegarde des paramètres.</value>
   </data>
   <data name="WebSettingsHotkeyFlyoutDesc" xml:space="preserve">
     <value>Affiche le flyout de volume depuis n'importe où.</value>
@@ -2438,5 +2339,14 @@ Détails : {0}</value>
   </data>
   <data name="SettingsTickSoundSharp" xml:space="preserve">
     <value>Tic net</value>
+  </data>
+  <data name="WebSettingsLanguage" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="WebSettingsLanguageDesc" xml:space="preserve">
+    <value>Prend effet au prochain démarrage de BetterTrumpet.</value>
+  </data>
+  <data name="WebSettingsLanguageSystem" xml:space="preserve">
+    <value>Comme Windows</value>
   </data>
 </root>

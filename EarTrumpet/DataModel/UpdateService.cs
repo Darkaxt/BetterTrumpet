@@ -42,6 +42,7 @@ namespace EarTrumpet.DataModel
 
         private readonly HttpClient _httpClient;
         private readonly DispatcherTimer _timer;
+        private DispatcherTimer _startupTimer;
         private readonly Dispatcher _dispatcher;
         private bool _started;
 
@@ -226,6 +227,11 @@ namespace EarTrumpet.DataModel
             startupTimer.Tick += (_, __) =>
             {
                 startupTimer.Stop();
+                if (!ReferenceEquals(_startupTimer, startupTimer))
+                {
+                    return;
+                }
+                _startupTimer = null;
                 CheckForUpdateAsync();
                 // Don't start recurring timer if updates are disabled
                 if (Channel != UpdateChannel.None)
@@ -233,6 +239,7 @@ namespace EarTrumpet.DataModel
                     _timer.Start();
                 }
             };
+            _startupTimer = startupTimer;
             startupTimer.Start();
 
             Trace.WriteLine($"UpdateService: Started, first check in {StartupDelay.TotalSeconds}s, then every {CheckInterval.TotalHours}h (Channel={Channel})");
@@ -240,7 +247,25 @@ namespace EarTrumpet.DataModel
 
         public void Stop()
         {
+            _startupTimer?.Stop();
+            _startupTimer = null;
             _timer.Stop();
+            _started = false;
+        }
+
+        /// <summary>
+        /// Starts or stops the automatic checks to match the current settings, without a restart.
+        /// </summary>
+        public void ApplyAutoCheck(bool autoCheck)
+        {
+            if (autoCheck && Channel != UpdateChannel.None)
+            {
+                Start();
+            }
+            else
+            {
+                Stop();
+            }
         }
 
         /// <summary>

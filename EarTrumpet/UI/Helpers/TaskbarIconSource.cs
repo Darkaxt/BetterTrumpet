@@ -134,8 +134,6 @@ namespace EarTrumpet.UI.Helpers
 
         private void OnMediaPlaybackChanged(bool isPlaying)
         {
-            Trace.WriteLine($"TaskbarIconSource: Media playback changed - isPlaying={isPlaying}");
-
             if (isPlaying && _volumeIconGenerator != null)
             {
                 StartAnimation();
@@ -156,7 +154,6 @@ namespace EarTrumpet.UI.Helpers
             _lastAnimationFrameShown = -1;
             _animationIsLightTheme = SystemSettings.IsSystemLightTheme;
             _animationTimer?.Start();
-            Trace.WriteLine("TaskbarIconSource: Animation started");
         }
 
         private bool CanAnimate =>
@@ -173,7 +170,6 @@ namespace EarTrumpet.UI.Helpers
             _animationTimer?.Stop();
             _hash = null; // Force icon refresh
             CheckForUpdate(); // Restore normal icon
-            Trace.WriteLine("TaskbarIconSource: Animation stopped");
         }
 
         private void OnAnimationTick(object sender, EventArgs e)

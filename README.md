@@ -63,7 +63,7 @@ It started as a fork of [EarTrumpet](https://github.com/File-New-Project/EarTrum
 
 Requires Windows 10 (1809 or later) or Windows 11. The settings window uses the Microsoft Edge WebView2 runtime, which ships with Windows 11 and up-to-date Windows 10.
 
-> **Windows Defender or SmartScreen complaining?** The builds aren't code-signed yet, so new releases sometimes trip a machine-learning heuristic (a false positive). Each release ships a `release-checksums-X.Y.Z.txt` so you can check the SHA-256 of what you downloaded. Signing is on the roadmap.
+> **Windows Defender or SmartScreen complaining?** The builds aren't code-signed yet, so new releases sometimes trip a machine-learning heuristic (a false positive). Each release ships a `release-checksums-X.Y.Z.txt` so you can check the SHA-256 of what you downloaded. Signing is on the way, see the [code signing policy](#code-signing-policy).
 
 ## Features
 
@@ -160,10 +160,10 @@ The full reference lives in [docs/CLI.md](docs/CLI.md).
 
 ## Privacy
 
-- **Diagnostic data** (one switch, off by default in the EU, on elsewhere): an anonymous ping at startup and crash reports through Sentry. No personal data is attached and nothing is sold. Change it anytime in Settings → Privacy.
-- **Update checks** ask the GitHub API for the latest release. They're a separate switch.
-- **The "What's new" feed** (news and polls) can be turned off in Settings → Privacy. Votes are anonymous.
+- **Anonymous usage ping** (one switch): at each launch, a random install ID, the app version, the Windows version and the time go to bettertrumpet.com. The installer asks on a fresh install. It starts off in the EU and the UK, and in the portable zip. Change it anytime in Settings → Privacy & data.
+- **Update checks** ask the GitHub API for the latest release every 6 hours. They're a separate switch, also on the installer's Privacy page.
 - **Diagnostic exports** are zip files you create yourself and review before sharing. Nothing is uploaded automatically.
+- Nothing else is sent: no crash reports, no analytics SDK.
 
 Details in [PRIVACY.md](PRIVACY.md).
 
@@ -186,6 +186,17 @@ The app lands in `Build\Release\BetterTrumpet.exe`. `build-portable.ps1` makes t
 | Settings | React + Fluent UI in WebView2 |
 | CLI | Named pipe to the running app |
 | Packaging | GitVersion, Inno Setup, portable zip, Winget, Chocolatey |
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **Committers and reviewers:** [xammen](https://github.com/xammen)
+- **Approvers:** [xammen](https://github.com/xammen)
+
+Contributions from others (pull requests) are reviewed by xammen before merge. Release binaries are built by [GitHub Actions](.github/workflows/build.yml) from this repository.
+
+Privacy: see [PRIVACY.md](PRIVACY.md).
 
 ## Community
 

@@ -141,9 +141,6 @@
   <data name="TrayShowOnboarding" xml:space="preserve">
     <value>Show onboarding</value>
   </data>
-  <data name="TrayWhatsNew" xml:space="preserve">
-    <value>What's new</value>
-  </data>
   <data name="TrayStarProject" xml:space="preserve">
     <value>Star on GitHub</value>
   </data>
@@ -501,13 +498,7 @@ Open [https://eartrumpet.app/jmp/fixfonts] now?</value>
     <value>Privacy policy</value>
   </data>
   <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Send crash data to help improve BetterTrumpet</value>
-  </data>
-  <data name="PrivacyAnnouncementsText" xml:space="preserve">
-    <value>What's-new announcements</value>
-  </data>
-  <data name="PrivacyAnnouncementsDesc" xml:space="preserve">
-    <value>Receive news, polls and surveys pushed into the What's new window.</value>
+    <value>Send an anonymous usage ping</value>
   </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>and</value>
@@ -1426,12 +1417,6 @@ Open [https://eartrumpet.app/jmp/fixfonts] now?</value>
   <data name="SettingsAboutSubtitle" xml:space="preserve">
     <value>Version info, telemetry, and diagnostics.</value>
   </data>
-  <data name="SettingsSendDiagnostics" xml:space="preserve">
-    <value>Send diagnostic data to improve BetterTrumpet</value>
-  </data>
-  <data name="SettingsSendDiagnosticsDesc" xml:space="preserve">
-    <value>Send anonymous crash reports and usage statistics. No personal data is collected.</value>
-  </data>
   <data name="DiagnosticsExportSuccessTitle" xml:space="preserve">
     <value>Diagnostic report ready</value>
   </data>
@@ -1541,7 +1526,7 @@ Details: {0}</value>
     <value>Install update</value>
   </data>
   <data name="SettingsTelemetryDesc" xml:space="preserve">
-    <value>Send anonymous crash reports and usage statistics to improve BetterTrumpet. No personal data is collected.</value>
+    <value>Once per launch, sends a random install ID, the app version, the Windows version and the time to bettertrumpet.com. Nothing else is sent.</value>
   </data>
   <data name="SettingsTelemetryEnabled" xml:space="preserve">
     <value>Enabled</value>
@@ -1672,28 +1657,19 @@ Details: {0}</value>
     <value>Privacy</value>
   </data>
   <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
-    <value>Crash reports are technical only, and they are what let us fix real bugs faster.</value>
-  </data>
-  <data name="OnboardingCrashReports" xml:space="preserve">
-    <value>Crash reports</value>
-  </data>
-  <data name="OnboardingCrashReportsDesc" xml:space="preserve">
-    <value>Recommended for crash, bug, and memory leak diagnostics</value>
-  </data>
-  <data name="OnboardingCrashReportsInfo" xml:space="preserve">
-    <value>This helps us fix bugs without ever collecting private data.</value>
+    <value>Choose whether BetterTrumpet sends one anonymous ping per launch.</value>
   </data>
   <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
-    <value>Help us catch crashes and memory leaks</value>
+    <value>Help us count active installs</value>
   </data>
   <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
-    <value>These reports include technical diagnostics such as stack traces, OS version, and app state. We never sell your data.</value>
+    <value>Each launch sends a random install ID, the app version and the Windows version. No crash data, no personal data.</value>
   </data>
   <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
-    <value>Disable crash reports?</value>
+    <value>Turn off the usage ping?</value>
   </data>
   <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
-    <value>Keeping them on helps us fix crashes, bugs, and memory leaks in live builds. Reports are used only to improve BetterTrumpet.</value>
+    <value>The ping only tells us how many people run each version. You can turn it back on in Settings &gt; Privacy.</value>
   </data>
   <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
     <value>Keep enabled</value>
@@ -1782,9 +1758,6 @@ Details: {0}</value>
   <data name="OnboardingDone" xml:space="preserve">
     <value>Done!</value>
   </data>
-  <data name="OnboardingTelemetryReassurance" xml:space="preserve">
-    <value>We understand. We never sell your data — crash reports only contain technical info (stack traces, OS version) to help us fix bugs and optimize performance.</value>
-  </data>
   <data name="UpdateTextInstalling" xml:space="preserve">
     <value>Installing update...</value>
   </data>
@@ -1817,78 +1790,6 @@ Details: {0}</value>
   </data>
   <data name="ChangelogContinue" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="TrayWhatsNewWithBadge" xml:space="preserve">
-    <value>What's new ({0})</value>
-  </data>
-  <data name="AnnouncementsTitle" xml:space="preserve">
-    <value>What's new</value>
-  </data>
-  <data name="AnnouncementsLive" xml:space="preserve">
-    <value>Live</value>
-  </data>
-  <data name="AnnouncementsPageDescription" xml:space="preserve">
-    <value>News, polls and surveys from the BetterTrumpet team.</value>
-  </data>
-  <data name="AnnouncementsLoading" xml:space="preserve">
-    <value>Loading...</value>
-  </data>
-  <data name="AnnouncementsLoadErrorTitle" xml:space="preserve">
-    <value>Couldn't load announcements</value>
-  </data>
-  <data name="AnnouncementsLoadErrorDescription" xml:space="preserve">
-    <value>Something went wrong while loading the announcements. Please try again.</value>
-  </data>
-  <data name="AnnouncementsRetryButton" xml:space="preserve">
-    <value>Retry</value>
-  </data>
-  <data name="AnnouncementsCloseButton" xml:space="preserve">
-    <value>Close</value>
-  </data>
-  <data name="AnnouncementsVoteButton" xml:space="preserve">
-    <value>Vote</value>
-  </data>
-  <data name="AnnouncementsChangeVote" xml:space="preserve">
-    <value>Change</value>
-  </data>
-  <data name="AnnouncementsLearnMore" xml:space="preserve">
-    <value>Learn more</value>
-  </data>
-  <data name="AnnouncementsVotesFormat" xml:space="preserve">
-    <value>{0} votes</value>
-  </data>
-  <data name="AnnouncementsYouVoted" xml:space="preserve">
-    <value>You voted</value>
-  </data>
-  <data name="AnnouncementsThanks" xml:space="preserve">
-    <value>Thanks for voting!</value>
-  </data>
-  <data name="AnnouncementsEmptyTitle" xml:space="preserve">
-    <value>Nothing new right now</value>
-  </data>
-  <data name="AnnouncementsEmptyBody" xml:space="preserve">
-    <value>News, polls and updates will appear here.</value>
-  </data>
-  <data name="AnnouncementsTypeNews" xml:space="preserve">
-    <value>News</value>
-  </data>
-  <data name="AnnouncementsTypePoll" xml:space="preserve">
-    <value>Poll</value>
-  </data>
-  <data name="AnnouncementsTypeSurvey" xml:space="preserve">
-    <value>Survey</value>
-  </data>
-  <data name="AnnouncementsTypeAb" xml:space="preserve">
-    <value>A/B</value>
-  </data>
-  <data name="AnnouncementsTypeText" xml:space="preserve">
-    <value>Feedback</value>
-  </data>
-  <data name="AnnouncementsSubmitButton" xml:space="preserve">
-    <value>Send</value>
-  </data>
-  <data name="AnnouncementsTextPlaceholder" xml:space="preserve">
-    <value>Type your answer...</value>
   </data>
   <data name="PresetCategoryAll" xml:space="preserve">
     <value>All</value>
@@ -2185,13 +2086,13 @@ Details: {0}</value>
     <value>Display</value>
   </data>
   <data name="WebSettingsPrivacySection" xml:space="preserve">
-    <value>Telemetry and announcements</value>
+    <value>Anonymous usage ping</value>
   </data>
   <data name="WebSettingsPrivacySectionDesc" xml:space="preserve">
-    <value>What BetterTrumpet may send, and what it may show you.</value>
+    <value>What BetterTrumpet may send.</value>
   </data>
   <data name="WebSettingsPrivacyPageSubtitle" xml:space="preserve">
-    <value>Telemetry, announcements and settings backup.</value>
+    <value>Anonymous usage ping and settings backup.</value>
   </data>
   <data name="WebSettingsHotkeyFlyoutDesc" xml:space="preserve">
     <value>Show the volume flyout from anywhere.</value>
@@ -2453,5 +2354,14 @@ Details: {0}</value>
   </data>
   <data name="SettingsTickSoundSharp" xml:space="preserve">
     <value>Sharp</value>
+  </data>
+  <data name="WebSettingsLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="WebSettingsLanguageDesc" xml:space="preserve">
+    <value>Takes effect the next time BetterTrumpet starts.</value>
+  </data>
+  <data name="WebSettingsLanguageSystem" xml:space="preserve">
+    <value>Same as Windows</value>
   </data>
 </root>

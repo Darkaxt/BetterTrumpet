@@ -341,7 +341,7 @@ const fallbackPayload: SettingsPayload = {
     { id: "shortcuts", title: "Raccourcis", subtitle: "Raccourcis clavier.", migrated: true },
   ] }],
   labels: {}, values: {} as SettingsPayload["values"],
-  collections: { hiddenApps: [], hiddenDevices: [], hotkeys: [], deviceHotkeys: [], profiles: [], selectedProfileIndex: -1, appRules: [], folderRules: [], themes: [], activeThemeName: "" },
+  collections: { languages: [], hiddenApps: [], hiddenDevices: [], hotkeys: [], deviceHotkeys: [], profiles: [], selectedProfileIndex: -1, appRules: [], folderRules: [], themes: [], activeThemeName: "" },
   status: { version: "", health: "", updateText: "", updateDetail: "", updateAvailable: false, updateBusy: false, effectivePeakMeterFps: 60, ecoModeActive: false, monkeyUnlocked: false },
 };
 
@@ -377,7 +377,7 @@ function groupPages(payload: SettingsPayload) {
 }
 
 const pageLabelKeys: Record<string, string[]> = {
-  general: ["startupTitle", "startupDescription", "runAtStartup", "trayTitle", "trayDescription", "useLegacyIcon", "trayDeviceType", "trayDeviceTypeDescription", "showAppTooltips", "showAppTooltipsDescription", "hiddenApps", "hiddenAppsDescription", "hiddenDevices", "restore", "restoreAll"],
+  general: ["languageTitle", "languageDescription", "startupTitle", "startupDescription", "runAtStartup", "trayTitle", "trayDescription", "useLegacyIcon", "trayDeviceType", "trayDeviceTypeDescription", "showAppTooltips", "showAppTooltipsDescription", "hiddenApps", "hiddenAppsDescription", "hiddenDevices", "restore", "restoreAll"],
   mouse: ["scrollWheelTitle", "scrollWheelDescription", "useScrollWheelInTray", "useScrollWheelInTrayDescription", "useGlobalMouseWheelHook", "useGlobalMouseWheelHookDescription", "volumeScaleTitle", "volumeScaleDescription", "useLogarithmicVolume", "useVolumeTickSound", "useVolumeTickSoundDescription", "tickSound", "deviceChangeTitle", "deviceChangeDescription", "notifyOnDeviceChange", "focusLostTitle", "focusLostDescription", "useFocusLostVolume", "focusLostAttenuate", "focusLostAttenuateHint", "focusLostFade", "focusLostFadeHint", "focusLostScope", "focusLostAllApps", "focusLostSelectedApps", "focusLostSelectedHint"],
   shortcuts: ["shortcuts", "recordShortcut", "clearShortcut"],
   profiles: ["savedProfiles", "presetsDescription", "whatToSave", "includeDefaults", "includeDefaultsDesc", "includeDevices", "includeDevicesDesc", "includeApps", "includeAppsDesc", "routeApps", "rolePlayback", "roleRecording", "updateFromCurrent", "cycleTitle", "nextPreset", "previousPreset", "confirmation", "notificationDuration", "profileShortcut", "apply", "rename", "export", "import", "delete"],
@@ -421,6 +421,7 @@ interface SearchSpec {
 // Static index: every searchable section, with its resx label keys plus
 // bilingual synonym hints users are likely to type.
 const SEARCH_SPECS: SearchSpec[] = [
+  { page: "general", anchor: "language", keys: ["languageTitle", "languageDescription"], words: "langue language locale traduction translation english francais" },
   { page: "general", anchor: "startup", keys: ["startupTitle", "startupDescription", "runAtStartup"], words: "demarrage lance boot windows start launch demarrer" },
   { page: "general", anchor: "tray", keys: ["trayTitle", "trayDescription", "useLegacyIcon", "trayDeviceType", "trayDeviceTypeDescription", "showAppTooltips", "showAppTooltipsDescription"], words: "icone notification tray systraze tooltip infobulle legacy ancien icone casque headphones headset micro ecran monitor hdmi peripherique device type sortie output" },
   { page: "general", anchor: "hiddenApps", keys: ["hiddenApps", "hiddenAppsDescription", "restore", "restoreAll"], words: "cache masquer restaurer apps applications hidden restore" },
@@ -445,7 +446,7 @@ const SEARCH_SPECS: SearchSpec[] = [
   { page: "performance", anchor: "animations", keys: ["animations", "smoothAnimation", "animationSpeed"], words: "animation fluide vitesse smooth speed transition" },
   { page: "performance", anchor: "peakMeter", keys: ["peakMeter", "refreshRate", "effectiveRateHint"], words: "vumetre pic peak fps rafraichissement taux refresh rate" },
   { page: "updates", anchor: "updates", keys: ["updates", "updatesDescription", "autoUpdates", "notifyFor", "checkUpdate", "installUpdate"], words: "mise a jour update canal channel verifier installer beta version" },
-  { page: "privacy", anchor: "telemetry", keys: ["privacy", "privacyDescription", "whatsNewFeed", "whatsNewFeedDesc"], words: "telemetry donnees diagnostic vie privee privacy sentry anonyme whats new feed annonces nouveautes messages news" },
+  { page: "privacy", anchor: "telemetry", keys: ["privacy", "privacyDescription"], words: "telemetry donnees diagnostic vie privee privacy anonyme" },
   { page: "privacy", anchor: "data", keys: ["settingsData", "settingsDataDescription", "exportSettings", "importSettings"], words: "export import sauvegarde backup settings config" },
   { page: "about", anchor: "about", keys: ["github", "feedback", "bugReport"], words: "a propos version github contact bug bug report feedback" },
   { page: "about", anchor: "diagnostics", keys: ["diagnostics", "diagnosticsDescription"], words: "diagnostic logs support zip bundle sante health" },

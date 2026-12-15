@@ -49,21 +49,6 @@ namespace EarTrumpet.UI.ViewModels
             }
         }
 
-        // What's-new announcements feed (privacy). Inherited by the privacy page.
-        public bool AnnouncementsEnabled
-        {
-            get => _settings.AnnouncementsEnabled;
-            set
-            {
-                if (_settings.AnnouncementsEnabled == value)
-                {
-                    return;
-                }
-                _settings.AnnouncementsEnabled = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AnnouncementsEnabled)));
-            }
-        }
-
         /// <summary>
         /// Description text explaining what telemetry collects.
         /// </summary>
@@ -82,6 +67,7 @@ namespace EarTrumpet.UI.ViewModels
             set
             {
                 _settings.AutoCheckForUpdates = value;
+                _updateService?.ApplyAutoCheck(value);
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AutoCheckForUpdates)));
             }
         }
@@ -99,8 +85,11 @@ namespace EarTrumpet.UI.ViewModels
                 if (_updateService != null)
                 {
                     _updateService.Channel = channel;
-                    // Re-check with the new filter
-                    _updateService.CheckForUpdateAsync();
+                    _updateService.ApplyAutoCheck(_settings.AutoCheckForUpdates);
+                    if (_settings.AutoCheckForUpdates && channel != DataModel.UpdateChannel.None)
+                    {
+                        _updateService.CheckForUpdateAsync();
+                    }
                 }
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(UpdateChannelIndex)));
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(UpdateChannelDescription)));

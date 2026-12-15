@@ -25,10 +25,13 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
             get => _default;
             set
             {
+                // Windows is always asked, even for the device we believe is already the default:
+                // should our view ever be stale, picking a device still has to work (#87).
+                SetDefaultDevice(value, ERole.eConsole);
+                SetDefaultDevice(value, ERole.eMultimedia);
+
                 if (value != _default)
                 {
-                    SetDefaultDevice(value, ERole.eConsole);
-                    SetDefaultDevice(value, ERole.eMultimedia);
                     // The system confirmation callback may never fire (virtual/RDP devices),
                     // so commit the requested default immediately. QueryDefaultDevice stays
                     // authoritative: if Windows later reports a different endpoint, the
@@ -47,6 +50,7 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
         private IMMDeviceEnumerator _enumerator;
         private IAudioDevice _default;
         private bool _isLoaded;
+        private string _lastTracedRoles;
         private readonly Dispatcher _dispatcher;
         private readonly AudioDeviceKind _kind;
         private readonly AudioPolicyConfig _policyConfigService;
@@ -115,6 +119,7 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
         private void QueryDefaultDevice()
         {
             var previous = _default;
+            ClearOwnRoute();
             // The Windows Sound panel and tray volume flag the Console role as "the" default.
             // Third-party tools/drivers can move Console without Multimedia (or vice versa), so
             // reading Multimedia alone left BetterTrumpet pinned on a stale device (#71/#72).
@@ -124,12 +129,33 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
             var consoleId = GetDefaultDeviceId(ERole.eConsole);
             var multimediaId = GetDefaultDeviceId(ERole.eMultimedia);
             TryFind(consoleId ?? multimediaId, out _default);
-            TraceLine($"QueryDefaultDevice roles console={consoleId} multimedia={multimediaId} communications={GetDefaultDeviceId(ERole.eCommunications)} resolved={_default?.Id ?? "(not added yet)"}");
+            var roles = $"QueryDefaultDevice roles console={consoleId} multimedia={multimediaId} communications={GetDefaultDeviceId(ERole.eCommunications)} resolved={_default?.Id ?? "(not added yet)"}";
+            if (roles != _lastTracedRoles)
+            {
+                // Windows announces each role separately, so most queries find nothing new.
+                _lastTracedRoles = roles;
+                TraceLine(roles);
+            }
 
             // Compare instances: a device removed and re-added keeps its id but is a new object.
             if (!ReferenceEquals(previous, _default))
             {
                 DefaultChanged?.Invoke(this, _default);
+            }
+        }
+
+        // When our own process is routed to a device (Windows volume mixer, our flyout, SoundSwitch's
+        // "switch the foreground app"), Windows reports that device to us as the system default,
+        // whatever the real one is. The route outlives restarts, so BetterTrumpet could stay
+        // stuck on one device for good (#71, #87). A mixer has no use for such a route: drop it.
+        // If that moves our default, Windows notifies us and we query again.
+        private void ClearOwnRoute()
+        {
+            var route = GetDefaultEndPoint(Environment.ProcessId);
+            if (route != null)
+            {
+                TraceLine($"ClearOwnRoute {route}");
+                _policyConfigService.SetDefaultEndPoint(null, Environment.ProcessId);
             }
         }
 
@@ -286,11 +312,11 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         void IMMNotificationClient.OnPropertyValueChanged(string pwstrDeviceId, PROPERTYKEY key)
         {
-            TraceLine($"OnPropertyValueChanged {pwstrDeviceId} {key.fmtid},{key.pid}");
             if (TryFind(pwstrDeviceId, out IAudioDevice dev))
             {
                 if (PropertyKeys.PKEY_AudioEndPoint_Interface.Equals(key))
                 {
+                    TraceLine($"OnPropertyValueChanged {pwstrDeviceId} {key.fmtid},{key.pid}");
                     // We're racing with the system, the device may not be resolvable anymore.
                     try
                     {
@@ -306,6 +332,12 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         public void SetDefaultEndPoint(string id, int pid)
         {
+            if (pid == Environment.ProcessId)
+            {
+                // Would blind us to the system default, see ClearOwnRoute.
+                return;
+            }
+
             // Note: We found it unexpected that SetDefaultEndPoint
             // would accept an id for an 'invalid' device and then 
             // no audio will be heard from any device for the given pid.

@@ -48,6 +48,10 @@ internal static partial class Program
         var endpoints = new Endpoints { Console = "late", Multimedia = "old" };
         var map = new ConcurrentDictionary<string, IAudioDevice>();
         Set(manager, "_enumerator", endpoints);
+        // This fixture owns endpoint ordering, not the live per-app routing policy.
+        var policy = RuntimeHelpers.GetUninitializedObject(type.GetField("_policyConfigService", Hidden).FieldType);
+        Set(policy, "_factoryFailed", true);
+        Set(manager, "_policyConfigService", policy);
         Set(manager, "_deviceMap", map);
         Set(manager, "_devices", new ObservableCollection<IAudioDevice>());
         Set(manager, "_kind", Enum.Parse(type.GetField("_kind", Hidden).FieldType, "Playback"));
